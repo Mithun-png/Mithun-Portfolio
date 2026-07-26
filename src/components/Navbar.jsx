@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, FileText, Send, Sparkles } from 'lucide-react';
+import { Menu, X, FileText, Send } from 'lucide-react';
 
 export default function Navbar({ onOpenResume }) {
   const [scrolled, setScrolled] = useState(false);
@@ -27,6 +27,24 @@ export default function Navbar({ onOpenResume }) {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  const handleNavClick = (e, id) => {
+    e.preventDefault();
+    setMobileMenuOpen(false);
+
+    setTimeout(() => {
+      const el = document.getElementById(id);
+      if (el) {
+        const headerOffset = 80;
+        const elementPosition = el.getBoundingClientRect().top;
+        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+        window.scrollTo({
+          top: offsetPosition,
+          behavior: 'smooth'
+        });
+      }
+    }, 100);
+  };
+
   const navLinks = [
     { name: 'About & Exp', href: '#about', id: 'about' },
     { name: 'Certifications', href: '#certifications', id: 'certifications' },
@@ -38,7 +56,7 @@ export default function Navbar({ onOpenResume }) {
   return (
     <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
       scrolled 
-        ? 'bg-[#020617]/90 backdrop-blur-md py-3 shadow-xl shadow-green-950/20' 
+        ? 'bg-[#020617]/95 backdrop-blur-md py-3 shadow-xl shadow-green-950/20 border-b border-slate-800/80' 
         : 'bg-transparent py-5'
     }`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -47,6 +65,7 @@ export default function Navbar({ onOpenResume }) {
           {/* Logo Brand with Neon Green Dot */}
           <a 
             href="#home" 
+            onClick={(e) => handleNavClick(e, 'home')}
             className="flex items-center gap-2 group cursor-pointer"
           >
             <div className="flex flex-col">
@@ -58,13 +77,14 @@ export default function Navbar({ onOpenResume }) {
             </div>
           </a>
 
-          {/* Navigation Bar with Animated Neon Green Border */}
+          {/* Navigation Bar with Animated Neon Green Border (Desktop) */}
           <nav className="hidden lg:flex items-center gap-1 bg-slate-900/80 p-1.5 rounded-full border border-slate-800 hover:border-green-500/50 backdrop-blur-md transition-all duration-300 shadow-md">
             {navLinks.map((link) => (
               <a
                 key={link.id}
                 href={link.href}
-                className={`relative px-4 py-1.5 text-xs font-medium font-sans rounded-full transition-all duration-200 ${
+                onClick={(e) => handleNavClick(e, link.id)}
+                className={`relative px-4 py-1.5 text-xs font-medium font-sans rounded-full transition-all duration-200 cursor-pointer ${
                   activeSection === link.id
                     ? 'text-green-300 bg-slate-800/90 shadow-[0_0_15px_rgba(34,197,94,0.3)] border border-green-500/40 font-semibold'
                     : 'text-slate-400 hover:text-white hover:bg-slate-800/40'
@@ -79,7 +99,7 @@ export default function Navbar({ onOpenResume }) {
           <div className="hidden md:flex items-center gap-3">
             <button
               onClick={onOpenResume}
-              className="flex items-center gap-2 px-4 py-2 text-xs font-mono font-semibold rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 hover:border-green-500/60 hover:text-green-300 transition-all duration-200 shadow-sm"
+              className="flex items-center gap-2 px-4 py-2 text-xs font-mono font-semibold rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 hover:border-green-500/60 hover:text-green-300 transition-all duration-200 shadow-sm cursor-pointer"
             >
               <FileText className="w-3.5 h-3.5 text-[#00ff66]" />
               <span>Resume</span>
@@ -87,7 +107,8 @@ export default function Navbar({ onOpenResume }) {
 
             <a
               href="#contact"
-              className="flex items-center gap-2 px-4.5 py-2 text-xs font-mono font-bold rounded-xl bg-gradient-to-r from-green-500 to-[#00ff66] hover:from-[#00ff66] hover:to-green-400 text-slate-950 transition-all duration-200 shadow-[0_0_20px_rgba(34,197,94,0.35)] hover:shadow-[0_0_30px_rgba(34,197,94,0.6)]"
+              onClick={(e) => handleNavClick(e, 'contact')}
+              className="flex items-center gap-2 px-4.5 py-2 text-xs font-mono font-bold rounded-xl bg-gradient-to-r from-green-500 to-[#00ff66] hover:from-[#00ff66] hover:to-green-400 text-slate-950 transition-all duration-200 shadow-[0_0_20px_rgba(34,197,94,0.35)] hover:shadow-[0_0_30px_rgba(34,197,94,0.6)] cursor-pointer"
             >
               <Send className="w-3.5 h-3.5" />
               <span>Contact</span>
@@ -98,7 +119,7 @@ export default function Navbar({ onOpenResume }) {
           <div className="flex lg:hidden items-center gap-2">
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-green-400 transition-colors"
+              className="p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-green-400 transition-colors cursor-pointer"
               aria-label="Toggle menu"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -108,45 +129,47 @@ export default function Navbar({ onOpenResume }) {
         </div>
       </div>
 
-      {/* Mobile Menu Drawer */}
+      {/* Mobile Menu Drawer with Touch Navigation */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden bg-[#020617]/95 border-b border-slate-800 backdrop-blur-xl px-4 pt-3 pb-6 mt-2"
+            transition={{ duration: 0.25 }}
+            className="lg:hidden bg-[#020617]/98 border-b border-slate-800 backdrop-blur-2xl px-4 pt-3 pb-6 mt-2 shadow-2xl"
           >
             <div className="flex flex-col gap-2">
               {navLinks.map((link) => (
                 <a
                   key={link.id}
                   href={link.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={`px-4 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+                  onClick={(e) => handleNavClick(e, link.id)}
+                  className={`px-4 py-3 rounded-xl text-sm font-medium transition-all duration-200 flex items-center justify-between cursor-pointer ${
                     activeSection === link.id
-                      ? 'bg-slate-900 text-green-400 border border-green-500/30'
-                      : 'text-slate-300 hover:bg-slate-900/60'
+                      ? 'bg-slate-900 text-[#00ff66] border border-green-500/40 font-bold shadow-[0_0_15px_rgba(34,197,94,0.2)]'
+                      : 'text-slate-300 hover:bg-slate-900/80 active:bg-slate-900'
                   }`}
                 >
-                  {link.name}
+                  <span>{link.name}</span>
+                  <span className="text-xs font-mono text-slate-500">→</span>
                 </a>
               ))}
-              <div className="pt-3 border-t border-slate-800/80 flex flex-col gap-2.5">
+              <div className="pt-4 border-t border-slate-800/80 flex flex-col gap-2.5">
                 <button
                   onClick={() => {
                     setMobileMenuOpen(false);
                     onOpenResume();
                   }}
-                  className="w-full flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-mono rounded-xl bg-slate-900 text-slate-200 border border-slate-700"
+                  className="w-full flex items-center justify-center gap-2 px-4 py-3 text-sm font-mono rounded-xl bg-slate-900 text-slate-200 border border-slate-700 cursor-pointer"
                 >
                   <FileText className="w-4 h-4 text-[#00ff66]" />
                   <span>View Resume</span>
                 </button>
                 <a
                   href="#contact"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="w-full flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-mono rounded-xl bg-[#00ff66] text-slate-950 font-bold"
+                  onClick={(e) => handleNavClick(e, 'contact')}
+                  className="w-full flex items-center justify-center gap-2 px-4 py-3 text-sm font-mono rounded-xl bg-[#00ff66] text-slate-950 font-bold cursor-pointer shadow-[0_0_20px_rgba(34,197,94,0.4)]"
                 >
                   <Send className="w-4 h-4" />
                   <span>Contact Me</span>

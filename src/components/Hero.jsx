@@ -34,6 +34,20 @@ export default function Hero({ onOpenResume }) {
     }, 300);
   };
 
+  const handleContactScroll = (e) => {
+    e.preventDefault();
+    const el = document.getElementById('contact');
+    if (el) {
+      const headerOffset = 80;
+      const elementPosition = el.getBoundingClientRect().top;
+      const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: 'smooth'
+      });
+    }
+  };
+
   return (
     <section id="home" className="relative pt-32 pb-20 md:pt-44 md:pb-32 overflow-hidden">
       
@@ -98,7 +112,8 @@ export default function Hero({ onOpenResume }) {
 
               <a
                 href="#contact"
-                className="flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-green-500 to-[#00ff66] text-slate-950 font-bold text-sm hover:from-[#00ff66] hover:to-green-400 transition-all duration-200 shadow-[0_0_25px_rgba(34,197,94,0.35)] hover:shadow-[0_0_35px_rgba(34,197,94,0.6)]"
+                onClick={handleContactScroll}
+                className="flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-green-500 to-[#00ff66] text-slate-950 font-bold text-sm hover:from-[#00ff66] hover:to-green-400 transition-all duration-200 shadow-[0_0_25px_rgba(34,197,94,0.35)] hover:shadow-[0_0_35px_rgba(34,197,94,0.6)] cursor-pointer"
               >
                 <span>Contact Me</span>
                 <ArrowRight className="w-4 h-4" />
