@@ -1,10 +1,15 @@
 import React from 'react';
 import { Github, Linkedin, ArrowUp } from 'lucide-react';
+import { useTheme } from '../context/ThemeContext';
 
 export default function Footer() {
+  const { isPurple } = useTheme();
+
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
+
+  const statusDot = isPurple ? 'bg-[#c084fc]' : 'bg-[#00ff66]';
 
   return (
     <footer className="py-8 bg-[#020617] border-t border-slate-900">
@@ -17,7 +22,7 @@ export default function Footer() {
           <div className="flex items-center gap-2">
             <span className="font-sans font-extrabold text-sm text-white flex items-center gap-1.5">
               Mithun S
-              <span className="w-2 h-2 rounded-full bg-[#00ff66]"></span>
+              <span className={`w-2 h-2 rounded-full transition-colors duration-500 ${statusDot}`}></span>
             </span>
             <span className="text-slate-600">•</span>
             <span className="text-xs font-mono text-slate-400">Software Developer</span>
@@ -25,11 +30,12 @@ export default function Footer() {
 
           {/* Quick Nav Shortcuts */}
           <div className="flex flex-wrap items-center justify-center gap-4 text-xs font-mono text-slate-400">
-            <a href="#about" className="hover:text-green-400 transition-colors">About</a>
-            <a href="#certifications" className="hover:text-green-400 transition-colors">Certifications</a>
-            <a href="#skills" className="hover:text-green-400 transition-colors">Skills</a>
-            <a href="#projects" className="hover:text-green-400 transition-colors">Projects</a>
-            <a href="#contact" className="hover:text-green-400 transition-colors">Contact</a>
+            <a href="#internships" className={`transition-colors ${isPurple ? 'hover:text-purple-400' : 'hover:text-green-400'}`}>Internships</a>
+            <a href="#about" className={`transition-colors ${isPurple ? 'hover:text-purple-400' : 'hover:text-green-400'}`}>About</a>
+            <a href="#certifications" className={`transition-colors ${isPurple ? 'hover:text-purple-400' : 'hover:text-green-400'}`}>Certifications</a>
+            <a href="#skills" className={`transition-colors ${isPurple ? 'hover:text-purple-400' : 'hover:text-green-400'}`}>Skills</a>
+            <a href="#projects" className={`transition-colors ${isPurple ? 'hover:text-purple-400' : 'hover:text-green-400'}`}>Projects</a>
+            <a href="#contact" className={`transition-colors ${isPurple ? 'hover:text-purple-400' : 'hover:text-green-400'}`}>Contact</a>
           </div>
 
           {/* Socials & Back-To-Top */}
@@ -38,7 +44,9 @@ export default function Footer() {
               href="https://github.com/Mithun-png"
               target="_blank"
               rel="noreferrer"
-              className="p-1.5 rounded-lg bg-slate-950 text-slate-400 hover:text-[#00ff66] border border-slate-800 transition-colors"
+              className={`p-1.5 rounded-lg bg-slate-950 text-slate-400 border border-slate-800 transition-colors ${
+                isPurple ? 'hover:text-[#c084fc]' : 'hover:text-[#00ff66]'
+              }`}
               aria-label="GitHub"
             >
               <Github className="w-3.5 h-3.5" />
@@ -48,7 +56,9 @@ export default function Footer() {
               href="https://linkedin.com/in/s-mithun"
               target="_blank"
               rel="noreferrer"
-              className="p-1.5 rounded-lg bg-slate-950 text-slate-400 hover:text-[#00ff66] border border-slate-800 transition-colors"
+              className={`p-1.5 rounded-lg bg-slate-950 text-slate-400 border border-slate-800 transition-colors ${
+                isPurple ? 'hover:text-[#c084fc]' : 'hover:text-[#00ff66]'
+              }`}
               aria-label="LinkedIn"
             >
               <Linkedin className="w-3.5 h-3.5" />
@@ -56,7 +66,9 @@ export default function Footer() {
 
             <button
               onClick={scrollToTop}
-              className="p-1.5 rounded-lg bg-slate-950 text-slate-400 hover:text-[#00ff66] border border-slate-800 transition-colors ml-1"
+              className={`p-1.5 rounded-lg bg-slate-950 text-slate-400 border border-slate-800 transition-colors ml-1 cursor-pointer ${
+                isPurple ? 'hover:text-[#c084fc]' : 'hover:text-[#00ff66]'
+              }`}
               aria-label="Scroll to top"
             >
               <ArrowUp className="w-3.5 h-3.5" />
@@ -66,7 +78,7 @@ export default function Footer() {
         </div>
 
         <div className="pt-4 text-center text-[11px] font-mono text-slate-500">
-          © {new Date().getFullYear()} Mithun S. Built with React, Tailwind CSS & Framer Motion in Neon Green Theme.
+          © {new Date().getFullYear()} Mithun S. Built with React, Tailwind CSS & Framer Motion.
         </div>
 
       </div>

@@ -10,6 +10,7 @@ import {
   RefreshCw,
   AlertCircle
 } from 'lucide-react';
+import { useTheme } from '../context/ThemeContext';
 
 export default function Projects() {
   const [repos, setRepos] = useState([]);
@@ -17,6 +18,10 @@ export default function Projects() {
   const [error, setError] = useState(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedLanguage, setSelectedLanguage] = useState('All');
+
+  const { isPurple } = useTheme();
+
+  const accentColor = isPurple ? 'text-[#c084fc]' : 'text-[#00ff66]';
 
   // Fallback live demo mappings
   const demoFallbackMap = {
@@ -82,23 +87,27 @@ export default function Projects() {
     <section id="projects" className="py-24 relative overflow-hidden bg-[#020617] border-t border-slate-900">
       
       {/* Background Glow */}
-      <div className="absolute top-1/3 left-1/4 w-[500px] h-[500px] bg-green-500/5 blur-[180px] rounded-full pointer-events-none" />
+      <div className={`absolute top-1/3 left-1/4 w-[500px] h-[500px] blur-[180px] rounded-full pointer-events-none transition-colors duration-500 ${
+        isPurple ? 'bg-purple-500/5' : 'bg-green-500/5'
+      }`} />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
         <div className="text-center space-y-4 max-w-3xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900 border border-slate-800 text-xs font-mono text-green-300">
-            <FolderGit2 className="w-3.5 h-3.5 text-[#00ff66]" />
+          <div className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900 border border-slate-800 text-xs font-mono transition-colors duration-500 ${
+            isPurple ? 'text-purple-300' : 'text-green-300'
+          }`}>
+            <FolderGit2 className={`w-3.5 h-3.5 ${accentColor}`} />
             <span>GitHub Projects Showcase</span>
           </div>
 
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Featured <span className="text-gradient-green">Software Projects</span>
+            Featured <span className="text-gradient-primary">Software Projects</span>
           </h2>
 
           <p className="text-slate-400 text-sm sm:text-base leading-relaxed">
-            All original repositories fetched live from <a href="https://github.com/Mithun-png" target="_blank" rel="noreferrer" className="text-[#00ff66] font-mono underline hover:text-green-300">@Mithun-png</a> via the GitHub API.
+            All original repositories fetched live from <a href="https://github.com/Mithun-png" target="_blank" rel="noreferrer" className={`font-mono underline hover:text-slate-200 ${accentColor}`}>@Mithun-png</a> via the GitHub API.
           </p>
         </div>
 
@@ -112,7 +121,9 @@ export default function Projects() {
               placeholder="Search projects by name, tech..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-green-500/60 font-sans transition-all"
+              className={`w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-slate-200 placeholder-slate-500 focus:outline-none font-sans transition-all ${
+                isPurple ? 'focus:border-purple-500/60' : 'focus:border-green-500/60'
+              }`}
             />
           </div>
 
@@ -121,9 +132,11 @@ export default function Projects() {
               <button
                 key={lang}
                 onClick={() => setSelectedLanguage(lang)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-mono font-bold transition-all duration-200 ${
+                className={`px-3 py-1.5 rounded-xl text-xs font-mono font-bold transition-all duration-200 cursor-pointer ${
                   selectedLanguage === lang
-                    ? 'bg-[#00ff66] text-slate-950 shadow-[0_0_15px_rgba(34,197,94,0.4)]'
+                    ? isPurple
+                      ? 'bg-[#c084fc] text-slate-950 shadow-[0_0_15px_rgba(168,85,247,0.4)]'
+                      : 'bg-[#00ff66] text-slate-950 shadow-[0_0_15px_rgba(34,197,94,0.4)]'
                     : 'bg-slate-950 text-slate-400 hover:text-white border border-slate-800'
                 }`}
               >
@@ -133,10 +146,12 @@ export default function Projects() {
 
             <button
               onClick={fetchGithubRepos}
-              className="p-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-400 hover:text-[#00ff66] hover:border-green-500/40 transition-all ml-auto"
+              className={`p-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-400 transition-all ml-auto cursor-pointer ${
+                isPurple ? 'hover:text-[#c084fc] hover:border-purple-500/40' : 'hover:text-[#00ff66] hover:border-green-500/40'
+              }`}
               title="Refresh Repositories"
             >
-              <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin text-[#00ff66]' : ''}`} />
+              <RefreshCw className={`w-4 h-4 ${loading ? `animate-spin ${accentColor}` : ''}`} />
             </button>
           </div>
 
@@ -145,7 +160,7 @@ export default function Projects() {
         {/* Loading State */}
         {loading && (
           <div className="py-20 text-center space-y-4 font-mono text-sm text-slate-400">
-            <RefreshCw className="w-8 h-8 text-[#00ff66] animate-spin mx-auto" />
+            <RefreshCw className={`w-8 h-8 animate-spin mx-auto ${accentColor}`} />
             <p>Fetching repositories directly from GitHub...</p>
           </div>
         )}
@@ -157,7 +172,9 @@ export default function Projects() {
             <p className="text-slate-300 text-sm font-semibold">{error}</p>
             <button
               onClick={fetchGithubRepos}
-              className="px-4 py-2 rounded-xl bg-slate-950 border border-slate-700 text-green-300 text-xs font-mono"
+              className={`px-4 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs font-mono ${
+                isPurple ? 'text-purple-300' : 'text-green-300'
+              }`}
             >
               Retry
             </button>
@@ -170,7 +187,7 @@ export default function Projects() {
             <div className="mb-4 text-xs font-mono text-slate-400 flex items-center justify-between">
               <span>Displaying {filteredRepos.length} original software projects</span>
               {selectedLanguage !== 'All' && (
-                <span>Filter: <strong className="text-[#00ff66]">{selectedLanguage}</strong></span>
+                <span>Filter: <strong className={accentColor}>{selectedLanguage}</strong></span>
               )}
             </div>
 
@@ -193,20 +210,28 @@ export default function Projects() {
                         exit={{ opacity: 0, scale: 0.95 }}
                         transition={{ duration: 0.35, delay: idx * 0.04 }}
                         whileHover={{ y: -8, scale: 1.015 }}
-                        className="bg-[#0b1329]/95 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between group transition-all duration-300 hover:border-green-500/60 hover:shadow-[0_0_30px_rgba(34,197,94,0.25)] shadow-lg"
+                        className={`bg-[#0b1329]/95 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between group transition-all duration-300 shadow-lg ${
+                          isPurple 
+                            ? 'hover:border-purple-500/60 hover:shadow-[0_0_30px_rgba(168,85,247,0.25)]' 
+                            : 'hover:border-green-500/60 hover:shadow-[0_0_30px_rgba(34,197,94,0.25)]'
+                        }`}
                       >
                         
                         <div className="space-y-4">
                           
-                          {/* Card Header: Title & Language Badge */}
+                          {/* Card Header */}
                           <div className="flex items-start justify-between gap-3">
-                            <h3 className="text-lg font-bold text-white group-hover:text-green-300 transition-colors line-clamp-1 flex items-center gap-2">
-                              <FolderGit2 className="w-4.5 h-4.5 text-[#00ff66] shrink-0" />
+                            <h3 className={`text-lg font-bold text-white transition-colors line-clamp-1 flex items-center gap-2 ${
+                              isPurple ? 'group-hover:text-purple-300' : 'group-hover:text-green-300'
+                            }`}>
+                              <FolderGit2 className={`w-4.5 h-4.5 shrink-0 ${accentColor}`} />
                               <span>{repo.name}</span>
                             </h3>
 
                             {repo.language && (
-                              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-slate-950 text-green-300 border border-green-500/30 shrink-0">
+                              <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-slate-950 border shrink-0 ${
+                                isPurple ? 'text-purple-300 border-purple-500/30' : 'text-green-300 border-green-500/30'
+                              }`}>
                                 {repo.language}
                               </span>
                             )}
@@ -221,7 +246,9 @@ export default function Projects() {
                           {repo.topics && repo.topics.length > 0 && (
                             <div className="flex flex-wrap gap-1.5 pt-1">
                               {repo.topics.slice(0, 4).map(topic => (
-                                <span key={topic} className="px-2 py-0.5 rounded text-[10px] font-mono bg-slate-950 text-green-300 border border-slate-800">
+                                <span key={topic} className={`px-2 py-0.5 rounded text-[10px] font-mono bg-slate-950 border border-slate-800 ${
+                                  isPurple ? 'text-purple-300' : 'text-green-300'
+                                }`}>
                                   #{topic}
                                 </span>
                               ))}
@@ -253,7 +280,9 @@ export default function Projects() {
                               href={repo.html_url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-950 hover:bg-slate-900 text-xs font-mono text-slate-200 hover:text-green-300 border border-slate-800 hover:border-green-500/40 transition-all"
+                              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-950 hover:bg-slate-900 text-xs font-mono text-slate-200 border border-slate-800 transition-all ${
+                                isPurple ? 'hover:text-purple-300 hover:border-purple-500/40' : 'hover:text-green-300 hover:border-green-500/40'
+                              }`}
                             >
                               <Github className="w-3.5 h-3.5" />
                               <span>Code →</span>
@@ -264,7 +293,11 @@ export default function Projects() {
                                 href={demoUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-green-500/10 hover:bg-green-500/20 text-xs font-mono font-bold text-green-300 border border-green-500/40 transition-all shadow-[0_0_12px_rgba(34,197,94,0.2)]"
+                                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-mono font-bold border transition-all ${
+                                  isPurple
+                                    ? 'bg-purple-500/10 hover:bg-purple-500/20 text-purple-300 border-purple-500/40 shadow-[0_0_12px_rgba(168,85,247,0.2)]'
+                                    : 'bg-green-500/10 hover:bg-green-500/20 text-green-300 border-green-500/40 shadow-[0_0_12px_rgba(34,197,94,0.2)]'
+                                }`}
                               >
                                 <span>Live Demo</span>
                                 <ExternalLink className="w-3 h-3" />

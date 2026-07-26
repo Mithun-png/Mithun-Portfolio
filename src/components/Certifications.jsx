@@ -1,17 +1,22 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Award, CheckCircle2, ShieldCheck, Sparkles } from 'lucide-react';
+import { useTheme } from '../context/ThemeContext';
 
 export default function Certifications() {
+  const { isPurple } = useTheme();
+
+  const accentColor = isPurple ? 'text-[#c084fc]' : 'text-[#00ff66]';
+
   const certifications = [
     {
       id: 'azure-ai',
       title: 'Azure AI Fundamentals',
       issuer: 'Microsoft',
       badge: 'Certified',
-      borderColor: 'hover:border-green-400',
-      glowColor: 'hover:shadow-[0_0_30px_rgba(34,197,94,0.25)]',
-      iconColor: 'text-[#00ff66] bg-green-500/10 border-green-500/30',
+      borderColor: isPurple ? 'hover:border-purple-400' : 'hover:border-green-400',
+      glowColor: isPurple ? 'hover:shadow-[0_0_30px_rgba(168,85,247,0.25)]' : 'hover:shadow-[0_0_30px_rgba(34,197,94,0.25)]',
+      iconColor: isPurple ? 'text-[#c084fc] bg-purple-500/10 border-purple-500/30' : 'text-[#00ff66] bg-green-500/10 border-green-500/30',
       description: 'Foundational knowledge of machine learning and artificial intelligence concepts and related Microsoft Azure services.',
       topics: ['Computer Vision', 'Natural Language Processing', 'Azure AI Services', 'Machine Learning Core']
     },
@@ -20,9 +25,9 @@ export default function Certifications() {
       title: 'Cloud Computing',
       issuer: 'NPTEL',
       badge: 'Completed',
-      borderColor: 'hover:border-emerald-400',
-      glowColor: 'hover:shadow-[0_0_30px_rgba(52,211,153,0.25)]',
-      iconColor: 'text-emerald-400 bg-emerald-400/10 border-emerald-400/30',
+      borderColor: isPurple ? 'hover:border-fuchsia-400' : 'hover:border-emerald-400',
+      glowColor: isPurple ? 'hover:shadow-[0_0_30px_rgba(232,121,249,0.25)]' : 'hover:shadow-[0_0_30px_rgba(52,211,153,0.25)]',
+      iconColor: isPurple ? 'text-fuchsia-400 bg-fuchsia-400/10 border-fuchsia-400/30' : 'text-emerald-400 bg-emerald-400/10 border-emerald-400/30',
       description: 'Comprehensive certification covering cloud architecture, distributed systems, virtualization, and cloud infrastructure.',
       topics: ['Distributed Systems', 'Virtualization', 'Cloud Architecture', 'IaaS / PaaS / SaaS']
     },
@@ -31,9 +36,9 @@ export default function Certifications() {
       title: 'Full Stack Development',
       issuer: 'Maiyyam Knowledge & Careers',
       badge: 'Certified',
-      borderColor: 'hover:border-green-400',
-      glowColor: 'hover:shadow-[0_0_30px_rgba(34,197,94,0.25)]',
-      iconColor: 'text-green-300 bg-green-500/10 border-green-500/30',
+      borderColor: isPurple ? 'hover:border-purple-400' : 'hover:border-green-400',
+      glowColor: isPurple ? 'hover:shadow-[0_0_30px_rgba(168,85,247,0.25)]' : 'hover:shadow-[0_0_30px_rgba(34,197,94,0.25)]',
+      iconColor: isPurple ? 'text-purple-300 bg-purple-500/10 border-purple-500/30' : 'text-green-300 bg-green-500/10 border-green-500/30',
       description: 'Hands-on practical certification in building modern web applications, REST APIs, database normalization, and React UIs.',
       topics: ['React.js', 'Node.js & Express', 'MySQL Databases', 'RESTful API Design']
     },
@@ -42,9 +47,9 @@ export default function Certifications() {
       title: 'Python Programming',
       issuer: 'PrepInsta',
       badge: 'Completed',
-      borderColor: 'hover:border-lime-400',
-      glowColor: 'hover:shadow-[0_0_30px_rgba(163,230,53,0.25)]',
-      iconColor: 'text-lime-300 bg-lime-400/10 border-lime-400/30',
+      borderColor: isPurple ? 'hover:border-indigo-400' : 'hover:border-lime-400',
+      glowColor: isPurple ? 'hover:shadow-[0_0_30px_rgba(129,140,248,0.25)]' : 'hover:shadow-[0_0_30px_rgba(163,230,53,0.25)]',
+      iconColor: isPurple ? 'text-indigo-300 bg-indigo-400/10 border-indigo-400/30' : 'text-lime-300 bg-lime-400/10 border-lime-400/30',
       description: 'In-depth Python programming certification focusing on data structures, algorithms, object-oriented programming, and scripting.',
       topics: ['Data Structures', 'OOP Concepts', 'Algorithmic Logic', 'Scripting & Automation']
     }
@@ -74,13 +79,15 @@ export default function Certifications() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <div className="text-center space-y-4 max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900 border border-slate-800 text-xs font-mono text-green-300">
-            <Award className="w-3.5 h-3.5 text-[#00ff66]" />
+          <div className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900 border border-slate-800 text-xs font-mono transition-colors duration-500 ${
+            isPurple ? 'text-purple-300' : 'text-green-300'
+          }`}>
+            <Award className={`w-3.5 h-3.5 ${accentColor}`} />
             <span>Verified Credentials</span>
           </div>
 
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Certifications & <span className="text-gradient-green">Achievements</span>
+            Certifications & <span className="text-gradient-primary">Achievements</span>
           </h2>
 
           <p className="text-slate-400 text-sm sm:text-base leading-relaxed">
@@ -109,17 +116,19 @@ export default function Certifications() {
                       <ShieldCheck className="w-6 h-6" />
                     </div>
                     <div>
-                      <h3 className="text-lg font-bold text-white group-hover:text-green-300 transition-colors">
+                      <h3 className={`text-lg font-bold text-white transition-colors ${
+                        isPurple ? 'group-hover:text-purple-300' : 'group-hover:text-green-300'
+                      }`}>
                         {cert.title}
                       </h3>
-                      <p className="text-xs font-mono text-[#00ff66] font-semibold mt-0.5">
+                      <p className={`text-xs font-mono font-semibold mt-0.5 ${accentColor}`}>
                         Issued by {cert.issuer}
                       </p>
                     </div>
                   </div>
 
                   <span className="px-2.5 py-1 rounded-full text-[11px] font-mono font-bold bg-slate-900 text-slate-300 border border-slate-800 shrink-0 flex items-center gap-1">
-                    <CheckCircle2 className="w-3 h-3 text-[#00ff66]" />
+                    <CheckCircle2 className={`w-3 h-3 ${accentColor}`} />
                     {cert.badge}
                   </span>
                 </div>
@@ -132,7 +141,9 @@ export default function Certifications() {
                   {cert.topics.map(topic => (
                     <span
                       key={topic}
-                      className="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-950/80 text-slate-300 border border-slate-800/80 group-hover:border-green-500/30 transition-colors"
+                      className={`px-2.5 py-1 rounded-md text-xs font-mono bg-slate-950/80 text-slate-300 border border-slate-800/80 transition-colors ${
+                        isPurple ? 'group-hover:border-purple-500/30' : 'group-hover:border-green-500/30'
+                      }`}
                     >
                       {topic}
                     </span>
@@ -142,10 +153,10 @@ export default function Certifications() {
 
               <div className="pt-6 mt-6 border-t border-slate-800/80 flex items-center justify-between text-xs font-mono text-slate-400">
                 <span className="flex items-center gap-1.5 text-slate-400">
-                  <Sparkles className="w-3.5 h-3.5 text-[#00ff66]" />
+                  <Sparkles className={`w-3.5 h-3.5 ${accentColor}`} />
                   Verified Learning
                 </span>
-                <span className="text-[#00ff66] font-semibold group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
+                <span className={`font-semibold group-hover:translate-x-1 transition-transform inline-flex items-center gap-1 ${accentColor}`}>
                   {cert.issuer} Certified →
                 </span>
               </div>
