@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { ThemeProvider } from './context/ThemeContext';
 import CursorGlow from './components/CursorGlow';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
@@ -15,34 +16,36 @@ export default function App() {
   const [isResumeOpen, setIsResumeOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-[#020617] text-slate-200 selection:bg-green-500/30 selection:text-green-300 relative font-sans">
-      
-      {/* Interactive Cursor Spotlight Glow */}
-      <CursorGlow />
+    <ThemeProvider>
+      <div className="min-h-screen bg-[#020617] text-slate-200 selection:bg-purple-500/30 selection:text-purple-300 relative font-sans transition-colors duration-500">
+        
+        {/* Interactive Cursor Spotlight Glow */}
+        <CursorGlow />
 
-      {/* Navigation Header */}
-      <Navbar onOpenResume={() => setIsResumeOpen(true)} />
+        {/* Navigation Header */}
+        <Navbar onOpenResume={() => setIsResumeOpen(true)} />
 
-      {/* Main Page Sections */}
-      <main>
-        <Hero onOpenResume={() => setIsResumeOpen(true)} />
-        <Internships />
-        <Experience />
-        <Certifications />
-        <Skills />
-        <Projects />
-        <Contact />
-      </main>
+        {/* Main Page Sections */}
+        <main>
+          <Hero onOpenResume={() => setIsResumeOpen(true)} />
+          <Internships />
+          <Experience />
+          <Certifications />
+          <Skills />
+          <Projects />
+          <Contact />
+        </main>
 
-      {/* Compact Bordered Footer */}
-      <Footer />
+        {/* Compact Bordered Footer */}
+        <Footer />
 
-      {/* Interactive Resume Sheet Modal */}
-      <ResumeModal
-        isOpen={isResumeOpen}
-        onClose={() => setIsResumeOpen(false)}
-      />
+        {/* Interactive Resume Sheet Modal */}
+        <ResumeModal
+          isOpen={isResumeOpen}
+          onClose={() => setIsResumeOpen(false)}
+        />
 
-    </div>
+      </div>
+    </ThemeProvider>
   );
 }
