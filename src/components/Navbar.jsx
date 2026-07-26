@@ -11,7 +11,7 @@ export default function Navbar({ onOpenResume }) {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
 
-      const sections = ['home', 'about', 'certifications', 'skills', 'projects', 'contact'];
+      const sections = ['home', 'internships', 'about', 'certifications', 'skills', 'projects', 'contact'];
       const current = sections.find(section => {
         const el = document.getElementById(section);
         if (el) {
@@ -46,7 +46,8 @@ export default function Navbar({ onOpenResume }) {
   };
 
   const navLinks = [
-    { name: 'About & Exp', href: '#about', id: 'about' },
+    { name: 'Internships', href: '#internships', id: 'internships' },
+    { name: 'About & Education', href: '#about', id: 'about' },
     { name: 'Certifications', href: '#certifications', id: 'certifications' },
     { name: 'Skills', href: '#skills', id: 'skills' },
     { name: 'Projects', href: '#projects', id: 'projects' },
@@ -62,7 +63,7 @@ export default function Navbar({ onOpenResume }) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
           
-          {/* Logo Brand with Neon Green Dot */}
+          {/* Logo Brand */}
           <a 
             href="#home" 
             onClick={(e) => handleNavClick(e, 'home')}
@@ -77,7 +78,7 @@ export default function Navbar({ onOpenResume }) {
             </div>
           </a>
 
-          {/* Navigation Bar with Animated Neon Green Border (Desktop) */}
+          {/* Navigation Bar (Desktop) */}
           <nav className="hidden lg:flex items-center gap-1 bg-slate-900/80 p-1.5 rounded-full border border-slate-800 hover:border-green-500/50 backdrop-blur-md transition-all duration-300 shadow-md">
             {navLinks.map((link) => (
               <a
@@ -129,7 +130,7 @@ export default function Navbar({ onOpenResume }) {
         </div>
       </div>
 
-      {/* Mobile Menu Drawer with Touch Navigation */}
+      {/* Mobile Menu Drawer */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div

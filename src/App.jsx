@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import CursorGlow from './components/CursorGlow';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import Internships from './components/Internships';
 import Experience from './components/Experience';
 import Certifications from './components/Certifications';
 import Skills from './components/Skills';
@@ -25,6 +26,7 @@ export default function App() {
       {/* Main Page Sections */}
       <main>
         <Hero onOpenResume={() => setIsResumeOpen(true)} />
+        <Internships />
         <Experience />
         <Certifications />
         <Skills />
