@@ -1,41 +1,44 @@
 import React from 'react';
 import { Github, Linkedin, ArrowUp } from 'lucide-react';
-import { useTheme } from '../context/ThemeContext';
 
 export default function Footer() {
-  const { isPurple } = useTheme();
-
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const statusDot = isPurple ? 'bg-[#c084fc]' : 'bg-[#00ff66]';
-
   return (
-    <footer className="py-8 bg-[#020617] border-t border-slate-900">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <footer className="py-12 bg-black border-t border-white/5 relative overflow-hidden">
+      
+      {/* Background Watermark Branding (From Red Noir Reference) */}
+      <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 select-none pointer-events-none opacity-20 whitespace-nowrap">
+        <span className="text-[7rem] sm:text-[10rem] font-manrope font-black text-stroke tracking-tighter">
+          MITHUN S
+        </span>
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
-        {/* Compact Small Bordered Container Fit in Size */}
-        <div className="p-4 sm:p-6 rounded-2xl bg-slate-900/60 border border-slate-800 backdrop-blur-md flex flex-col md:flex-row items-center justify-between gap-4 shadow-sm">
+        {/* Compact Small Bordered Container */}
+        <div className="p-4 sm:p-6 rounded-2xl bg-black/80 border border-white/10 backdrop-blur-xl flex flex-col md:flex-row items-center justify-between gap-4 shadow-xl">
           
           {/* Brand Name */}
-          <div className="flex items-center gap-2">
-            <span className="font-sans font-extrabold text-sm text-white flex items-center gap-1.5">
+          <div className="flex items-center gap-2.5">
+            <div className="w-3.5 h-3.5 bg-[#ef233c] rounded-sm rotate-45 shadow-[0_0_8px_#ef233c]"></div>
+            <span className="font-manrope font-bold text-sm text-white">
               Mithun S
-              <span className={`w-2 h-2 rounded-full transition-colors duration-500 ${statusDot}`}></span>
             </span>
-            <span className="text-slate-600">•</span>
-            <span className="text-xs font-mono text-slate-400">Software Developer</span>
+            <span className="text-zinc-600">•</span>
+            <span className="text-xs font-mono text-zinc-400">AI Engineer & Full Stack Developer</span>
           </div>
 
           {/* Quick Nav Shortcuts */}
-          <div className="flex flex-wrap items-center justify-center gap-4 text-xs font-mono text-slate-400">
-            <a href="#internships" className={`transition-colors ${isPurple ? 'hover:text-purple-400' : 'hover:text-green-400'}`}>Internships</a>
-            <a href="#about" className={`transition-colors ${isPurple ? 'hover:text-purple-400' : 'hover:text-green-400'}`}>About</a>
-            <a href="#certifications" className={`transition-colors ${isPurple ? 'hover:text-purple-400' : 'hover:text-green-400'}`}>Certifications</a>
-            <a href="#skills" className={`transition-colors ${isPurple ? 'hover:text-purple-400' : 'hover:text-green-400'}`}>Skills</a>
-            <a href="#projects" className={`transition-colors ${isPurple ? 'hover:text-purple-400' : 'hover:text-green-400'}`}>Projects</a>
-            <a href="#contact" className={`transition-colors ${isPurple ? 'hover:text-purple-400' : 'hover:text-green-400'}`}>Contact</a>
+          <div className="flex flex-wrap items-center justify-center gap-4 text-xs font-manrope text-zinc-400">
+            <a href="#internships" className="hover:text-white hover:underline transition-colors">Internships</a>
+            <a href="#about" className="hover:text-white hover:underline transition-colors">About</a>
+            <a href="#certifications" className="hover:text-white hover:underline transition-colors">Certifications</a>
+            <a href="#skills" className="hover:text-white hover:underline transition-colors">Skills</a>
+            <a href="#projects" className="hover:text-white hover:underline transition-colors">Projects</a>
+            <a href="#contact" className="hover:text-white hover:underline transition-colors">Contact</a>
           </div>
 
           {/* Socials & Back-To-Top */}
@@ -44,9 +47,7 @@ export default function Footer() {
               href="https://github.com/Mithun-png"
               target="_blank"
               rel="noreferrer"
-              className={`p-1.5 rounded-lg bg-slate-950 text-slate-400 border border-slate-800 transition-colors ${
-                isPurple ? 'hover:text-[#c084fc]' : 'hover:text-[#00ff66]'
-              }`}
+              className="p-2 rounded-full bg-white/5 text-zinc-400 border border-white/10 hover:text-white hover:border-red-500/40 transition-colors"
               aria-label="GitHub"
             >
               <Github className="w-3.5 h-3.5" />
@@ -56,9 +57,7 @@ export default function Footer() {
               href="https://linkedin.com/in/s-mithun"
               target="_blank"
               rel="noreferrer"
-              className={`p-1.5 rounded-lg bg-slate-950 text-slate-400 border border-slate-800 transition-colors ${
-                isPurple ? 'hover:text-[#c084fc]' : 'hover:text-[#00ff66]'
-              }`}
+              className="p-2 rounded-full bg-white/5 text-zinc-400 border border-white/10 hover:text-white hover:border-red-500/40 transition-colors"
               aria-label="LinkedIn"
             >
               <Linkedin className="w-3.5 h-3.5" />
@@ -66,9 +65,7 @@ export default function Footer() {
 
             <button
               onClick={scrollToTop}
-              className={`p-1.5 rounded-lg bg-slate-950 text-slate-400 border border-slate-800 transition-colors ml-1 cursor-pointer ${
-                isPurple ? 'hover:text-[#c084fc]' : 'hover:text-[#00ff66]'
-              }`}
+              className="p-2 rounded-full bg-white/5 text-zinc-400 border border-white/10 hover:text-[#ef233c] hover:border-red-500/40 transition-colors ml-1 cursor-pointer"
               aria-label="Scroll to top"
             >
               <ArrowUp className="w-3.5 h-3.5" />
@@ -77,11 +74,12 @@ export default function Footer() {
 
         </div>
 
-        <div className="pt-4 text-center text-[11px] font-mono text-slate-500">
-          © {new Date().getFullYear()} Mithun S. Built with React, Tailwind CSS & Framer Motion.
+        <div className="pt-6 text-center text-[11px] font-mono text-zinc-500">
+          © {new Date().getFullYear()} Mithun S • Built with React, Tailwind CSS, Framer Motion & Red Noir Theme.
         </div>
 
       </div>
     </footer>
   );
 }
+

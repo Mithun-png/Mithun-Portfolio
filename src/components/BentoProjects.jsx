@@ -21,6 +21,8 @@ export default function BentoProjects() {
 
   // Fallback demo mappings
   const demoFallbackMap = {
+    'Multi-Document-RAG-System-with-Source-Citation': 'https://multi-document-rag-system-with-sour.vercel.app',
+    'Multi_MarketPlace-AI': 'https://github.com/Mithun-png/Multi_MarketPlace-AI',
     'MediCheck': 'https://medi-check-sable.vercel.app',
     'Voice-to-text-desktop': 'https://voice-to-text-desktop-rlm7.vercel.app',
     'Prime-Trade-Task-Dashboard': 'https://prime-trade-task-dashboard.vercel.app',
@@ -89,6 +91,8 @@ export default function BentoProjects() {
       });
     }
     // Add domain specific tags based on project name if topics are empty
+    if (repo.name === 'Multi-Document-RAG-System-with-Source-Citation') tags.push('RAG', 'LangChain', 'FastAPI', 'Pinecone', 'Gemini AI', 'TypeScript');
+    if (repo.name === 'Multi_MarketPlace-AI') tags.push('AI Agents', 'RAG', 'Gemini AI', 'FastAPI', 'Python', 'APScheduler');
     if (repo.name === 'MediCheck') tags.push('React', 'Flask', 'Groq API', 'AI');
     if (repo.name === 'Voice-to-text-desktop') tags.push('TypeScript', 'React', 'Desktop');
     if (repo.name === 'Prime-Trade-Task-Dashboard') tags.push('React', 'Node.js', 'MongoDB', 'JWT');

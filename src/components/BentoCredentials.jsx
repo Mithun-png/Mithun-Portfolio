@@ -38,10 +38,10 @@ export default function BentoCredentials() {
       location: 'Coimbatore, Tamil Nadu',
       highlights: [
         'Focus on Core Computer Science Fundamentals, Embedded Systems, and Web Engineering.',
-        'Developed multiple full-stack and AI projects including MediCheck and Voice-to-Text Desktop tools.',
-        'Active participant in technical hackathons, coding workshops, and software symposiums.'
+        'Architected advanced AI applications including DocuRAG (Multi-Doc RAG system with source citations), OmniShop AI, and MediCheck.',
+        'Active participant in technical hackathons, coding workshops, and AI symposiums.'
       ],
-      skills: ['Data Structures', 'Python', 'C/C++', 'Web Development', 'AI Integration']
+      skills: ['RAG Architecture', 'LangChain', 'FastAPI', 'Python', 'React.js', 'Pinecone', 'MySQL']
     }
   ];
 

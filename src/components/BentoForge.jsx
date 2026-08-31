@@ -5,13 +5,27 @@ import { Code, Layout, Server, Database, Sparkles, Cpu, Layers } from 'lucide-re
 export default function BentoForge() {
   const skillGroups = [
     {
-      title: 'Languages & Core',
+      title: 'AI, GenAI & Agents',
+      icon: Cpu,
+      skills: [
+        { name: 'LangChain', tag: 'LC', highlight: true },
+        { name: 'LangGraph', tag: 'GRAPH', highlight: true },
+        { name: 'RAG Systems', tag: 'RAG', highlight: true },
+        { name: 'AI Agents', tag: 'AGENTS', highlight: true },
+        { name: 'LLM Prompting', tag: 'LLM', highlight: true },
+        { name: 'Gemini AI', tag: 'GEMINI', highlight: true },
+      ]
+    },
+    {
+      title: 'Data Science & Languages',
       icon: Code,
       skills: [
-        { name: 'JavaScript (ES6+)', tag: 'JS', highlight: true },
+        { name: 'NumPy', tag: 'NUMPY', highlight: true },
+        { name: 'Pandas', tag: 'PANDAS', highlight: true },
         { name: 'Python', tag: 'PYTHON', highlight: true },
-        { name: 'HTML5', tag: 'HTML5', highlight: false },
-        { name: 'CSS3', tag: 'CSS3', highlight: false },
+        { name: 'JavaScript', tag: 'JS', highlight: true },
+        { name: 'TypeScript', tag: 'TS', highlight: true },
+        { name: 'HTML5/CSS3', tag: 'CSS', highlight: false },
       ]
     },
     {
@@ -19,30 +33,22 @@ export default function BentoForge() {
       icon: Layout,
       skills: [
         { name: 'React.js', tag: 'REACT', highlight: true },
+        { name: 'Tailwind CSS', tag: 'TW', highlight: true },
         { name: 'Responsive Design', tag: 'UI/UX', highlight: false },
         { name: 'Component Architecture', tag: 'ARCH', highlight: false },
         { name: 'State Management', tag: 'STATE', highlight: false },
       ]
     },
     {
-      title: 'Backend & Frameworks',
+      title: 'Backend, Vector DBs & Tools',
       icon: Server,
       skills: [
-        { name: 'Node.js', tag: 'NODE', highlight: true },
-        { name: 'Express.js', tag: 'EXPRESS', highlight: true },
         { name: 'FastAPI', tag: 'FASTAPI', highlight: true },
-        { name: 'Streamlit', tag: 'STREAMLIT', highlight: true },
-        { name: 'RESTful APIs', tag: 'REST', highlight: false },
-      ]
-    },
-    {
-      title: 'Databases & Tools',
-      icon: Database,
-      skills: [
+        { name: 'Node.js', tag: 'NODE', highlight: true },
+        { name: 'Pinecone Vector DB', tag: 'PINECONE', highlight: true },
         { name: 'MySQL', tag: 'MYSQL', highlight: true },
-        { name: 'Postman', tag: 'POSTMAN', highlight: true },
-        { name: 'Git & GitHub', tag: 'GIT', highlight: true },
-        { name: 'Azure AI', tag: 'AZURE', highlight: true },
+        { name: 'RESTful APIs', tag: 'REST', highlight: true },
+        { name: 'Git & GitHub', tag: 'GIT', highlight: false },
       ]
     }
   ];

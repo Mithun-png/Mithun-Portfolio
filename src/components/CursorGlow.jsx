@@ -1,10 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { useTheme } from '../context/ThemeContext';
 
 export default function CursorGlow() {
   const [position, setPosition] = useState({ x: -300, y: -300 });
   const [isHovered, setIsHovered] = useState(true);
-  const { isPurple } = useTheme();
 
   useEffect(() => {
     const handleMove = (e) => {
@@ -39,9 +37,7 @@ export default function CursorGlow() {
     };
   }, []);
 
-  const glowGradient = isPurple
-    ? 'radial-gradient(circle, rgba(168, 85, 247, 0.22) 0%, rgba(192, 132, 252, 0.08) 45%, transparent 70%)'
-    : 'radial-gradient(circle, rgba(34, 197, 94, 0.18) 0%, rgba(34, 197, 94, 0.05) 45%, transparent 70%)';
+  const glowGradient = 'radial-gradient(circle, rgba(239, 35, 60, 0.16) 0%, rgba(239, 35, 60, 0.04) 45%, transparent 70%)';
 
   return (
     <div
@@ -55,8 +51,8 @@ export default function CursorGlow() {
         background: glowGradient,
         transform: `translate3d(${position.x - 275}px, ${position.y - 275}px, 0)`,
         willChange: 'transform',
-        transition: 'background 0.5s ease',
       }}
     />
   );
 }
+
